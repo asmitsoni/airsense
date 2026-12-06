@@ -1,0 +1,25 @@
+AirSense Pro Professional — verification
+
+PASS: Python 3.13.5 server startup at 127.0.0.1:8501; HTTP 200 for dashboard.
+PASS: invalid coordinates return HTTP 400.
+PASS: backend historical aggregation and state/country normalization using
+      controlled provider responses.
+PASS: browser UI with isolated deterministic provider responses: Bengaluru,
+      Mumbai, Karnataka, India, California, London (country-code fallback).
+PASS: refresh preserves country selection; JSON payload contains country and
+      Not applicable state status (download payload intercepted in test).
+PASS: manual coordinates, rapid selection with intentionally delayed earlier
+      responses, no nearby mapped location, API failure handling.
+PASS: globe click callback with a Globe.gl test double; fallback UI and search.
+PASS: 15 historical rows, weather metric switching, 24-hour forecast graph.
+PASS: no horizontal page overflow at 1440, 768, 390, and 320 px in Chromium.
+
+Limitations: live Open-Meteo, Photon and UNPKG requests could not be verified:
+network DNS requests timed out in this environment. Chromium policy blocked
+navigation to localhost; browser UI checks were done with document content and
+controlled responses, not live network data. Actual WebGL satellite rendering,
+rotation, zoom, the browser's physical download, automatic browser launch on
+Windows, Windows batch execution and Python 3.12 runtime were not verified.
+No test environmental data is embedded in the delivered application.
+
+Hosting update: PASS /health, security headers, 400/404 handling, per-IP rate limit (429), response cache TTL (unit test). Not verified: live providers, real browser/CSP with globe, Railway deploy.

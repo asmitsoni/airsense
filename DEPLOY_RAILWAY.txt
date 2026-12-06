@@ -1,0 +1,16 @@
+AirSense Pro - Railway deploy
+=============================
+1. Is folder ko GitHub repo mein push karo (folder ke andar app.py, Procfile, railway.json, static/ hone chahiye).
+2. railway.com -> New Project -> Deploy from GitHub repo -> apna repo chuno.
+3. Deploy hone ke baad: service -> Settings -> Networking -> Generate Domain.
+4. Us link ko kholo. /health par {"status": "ok"} aana chahiye.
+
+Optional variables (Railway -> Variables):
+  RATE_LIMIT_PER_MIN  default 60 (har IP ke liye /api requests per minute)
+
+Local run: py -3.12 app.py   (ya run_airsense.bat) -> http://127.0.0.1:8501
+Railway par PORT aur 0.0.0.0 apne aap use hota hai.
+
+NOTE: Open-Meteo ka free API sirf non-commercial use ke liye hai, aur Photon ka
+public server fair-use par chalta hai. Ads / paid plan / business use ho to
+Open-Meteo ka commercial plan lena padega.
